@@ -21,7 +21,7 @@ Snapshot corporal num momento. Contém peso, composição (gordura/músculo/águ
 _Avoid_: medição, exame, evaluation.
 
 **Antes** (`before`):
-Avaliação inicial. Obrigatória no cadastro. Imutável após criação (regra de produto).
+Avaliação inicial. Obrigatória no cadastro. **Editável posteriormente; alterar a baseline recalcula o score e o ranking.**
 
 **Depois** (`after`):
 Avaliação final, opcional até preenchida. Sem `after`, participante não entra no ranking.
@@ -84,6 +84,16 @@ Lista de participantes com `after` preenchido, ordenada por `finalScore` desc.
 - Uma **Avaliação** contém um conjunto de **Medidas**.
 - O **Score** de um **Participante** existe apenas quando **Antes** e **Depois** existem.
 - O **Ranking** contém somente **Participantes** com **Score** computável.
+
+## Mutabilidade e recálculo
+
+Edições nos campos de um **Participante** refletem imediatamente no **Ranking**, pois o **Score** é computado on-the-fly a partir dos dados brutos:
+
+- **`before`**: alterar a avaliação inicial muda a baseline para todos os cálculos de Δ e Δ%.
+- **`after`**: já possui fluxo dedicado de edição ("Refazer avaliação").
+- **`goal`**: mudar o objetivo troca os pesos dos Sub-Scores e os Target Δ%, recalculando o **finalScore** por completo.
+
+Não há cache de score nem histórico de versões no MVP.
 
 ## Example dialogue
 

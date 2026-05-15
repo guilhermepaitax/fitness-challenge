@@ -58,4 +58,10 @@ export const participantCreateSchema = participantSchema.omit({
   after: true,
 });
 
+export const participantUpdateSchema = participantSchema.omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
 export const bodyAssessmentInputSchema = bodyAssessmentSchema;

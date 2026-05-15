@@ -9,6 +9,7 @@ import { Dashboard } from "@/pages/Dashboard";
 import { ParticipantsList } from "@/pages/ParticipantsList";
 import { ParticipantNew } from "@/pages/ParticipantNew";
 import { ParticipantDetail } from "@/pages/ParticipantDetail";
+import { ParticipantEdit } from "@/pages/ParticipantEdit";
 import { ParticipantFinalAssessment } from "@/pages/ParticipantFinalAssessment";
 import { Ranking } from "@/pages/Ranking";
 import { Comparison } from "@/pages/Comparison";
@@ -45,6 +46,12 @@ const participantDetailRoute = createRoute({
   component: ParticipantDetail,
 });
 
+const participantEditRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/participantes/$id/editar",
+  component: ParticipantEdit,
+});
+
 const participantFinalRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/participantes/$id/avaliacao-final",
@@ -68,6 +75,7 @@ const routeTree = rootRoute.addChildren([
   participantsRoute,
   participantNewRoute,
   participantDetailRoute,
+  participantEditRoute,
   participantFinalRoute,
   rankingRoute,
   comparisonRoute,
